@@ -1,0 +1,12 @@
+# Generated / vendored — not hand-edited, should not be format-gated
+node_modules/
+dist/
+build/
+coverage/
+cdk.out/
+.amplify/
+amplify_outputs.json
+package-lock.json
+
+# Generated IAM policy doc (kept in the shape the tooling emits)
+amplify/functions/analysis/bedrock-policy.json

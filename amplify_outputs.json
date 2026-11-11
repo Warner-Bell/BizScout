@@ -1,0 +1,19 @@
+{
+  "version": "1",
+  "auth": {
+    "aws_region": "us-east-1",
+    "user_pool_id": "placeholder",
+    "user_pool_client_id": "placeholder",
+    "identity_pool_id": "placeholder"
+  },
+  "data": {
+    "aws_region": "us-east-1",
+    "url": "placeholder",
+    "api_key": "placeholder",
+    "default_authorization_type": "AMAZON_COGNITO_USER_POOLS"
+  },
+  "storage": {
+    "aws_region": "us-east-1",
+    "bucket_name": "placeholder"
+  }
+}

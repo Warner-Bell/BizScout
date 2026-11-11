@@ -1,0 +1,12 @@
+{
+  "name": "analysis-function",
+  "version": "2.0.0",
+  "description": "Enhanced analysis function with circuit breaker, rate limiting, and fallback strategies",
+  "type": "module",
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.645.0",
+    "@aws-sdk/client-dynamodb": "^3.645.0",
+    "@aws-sdk/client-lambda": "^3.645.0",
+    "@aws-sdk/lib-dynamodb": "^3.645.0"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "development": {
+    "appId": "REPLACE_WITH_ACTUAL_APP_ID",
+    "branch": "main",
+    "region": "us-east-1",
+    "domain": "REPLACE_WITH_ACTUAL_DOMAIN.amplifyapp.com",
+    "expectedResources": {
+      "lambdaCount": 4,
+      "tableCount": 6,
+      "cognitoCount": 1,
+      "appsyncCount": 1,
+      "s3Count": 1
+    },
+    "timeouts": {
+      "deploymentWait": 600,
+      "stackDeletion": 600
+    },
+    "lambdaFunctions": {
+      "analysis": "analysis",
+      "dataCollector": "data-collector",
+      "dataScraper": "data-scraper",
+      "chat": "chat"
+    },
+    "tables": [
+      "Analysis",
+      "Company",
+      "DataSource",
+      "UserProfile",
+      "Report",
+      "ChatMessage"
+    ],
+    "buildConfig": {
+      "computeType": "LARGE_16GB"
+    }
+  },
+  "production": {
+    "appId": "REPLACE_WITH_PRODUCTION_APP_ID",
+    "branch": "main",
+    "region": "us-east-1",
+    "domain": "REPLACE_WITH_PRODUCTION_DOMAIN.amplifyapp.com",
+    "expectedResources": {
+      "lambdaCount": 4,
+      "tableCount": 6,
+      "cognitoCount": 1,
+      "appsyncCount": 1,
+      "s3Count": 1
+    },
+    "timeouts": {
+      "deploymentWait": 900,
+      "stackDeletion": 900
+    },
+    "lambdaFunctions": {
+      "analysis": "analysis",
+      "dataCollector": "data-collector",
+      "dataScraper": "data-scraper",
+      "chat": "chat"
+    },
+    "tables": [
+      "Analysis",
+      "Company",
+      "DataSource",
+      "UserProfile",
+      "Report",
+      "ChatMessage"
+    ],
+    "buildConfig": {
+      "computeType": "LARGE_16GB"
+    }
+  }
+}

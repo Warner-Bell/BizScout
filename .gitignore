@@ -1,0 +1,117 @@
+# Dependencies
+node_modules/
+*.log
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+.env.local
+.env.production
+.env.development
+
+# AWS Credentials and Configuration
+.aws/
+aws-exports.js
+amplifyconfiguration.json
+amplify-meta.json
+
+# Secrets and Keys
+*.pem
+*.key
+*.cert
+*.p12
+secrets.json
+credentials.json
+
+# Build outputs
+dist/
+build/
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+.AppleDouble
+.LSOverride
+desktop.ini
+$RECYCLE.BIN/
+.directory
+.Trash-*
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Backup Files
+*.backup
+*.bak
+*.old
+
+# Local AI-assistant config and scratch notes
+.amazonq/
+.kiro/
+notes/
+*.local.md
+
+# Deployment configuration (contains actual app IDs and account info)
+config/deployment.json
+
+# Test Data with Sensitive Info
+test-data/
+fixtures/sensitive/
+
+# Local Development
+.local/
+local-config.json
+
+# CI/CD Secrets
+.github/secrets/
+.gitlab-ci-secrets/
+
+# Database Files
+*.db
+*.sqlite
+*.sqlite3
+
+# Log Files with Potential Sensitive Data
+logs/
+*.log.*
+error.log
+debug.log
+
+# Coverage Reports
+coverage/
+.nyc_output/
+
+# Package Manager Files
+.pnpm-store/
+.yarn/cache/
+.yarn/unplugged/
+
+# Generated reports and exports (never commit real analysis output)
+docs/Output/
+*.pdf
+# --- Sanitization standard: development-process material stays local ---
+BUILD-LOG*.md
+RESUME.md
+PHASES.md
+PROJECT-BRIEF.md
+DECISIONS.md
+BUILD-STATE.md
+RUN-OF-SHOW.md
+CHANGELOG.internal*.md
+/notes
+*-log.md
+*.log
+probes/results*/
+probes/results*.json
+exit-evidence/
+deep-work/
+.kiro/specs/

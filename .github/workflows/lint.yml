@@ -1,0 +1,62 @@
+---
+name: Lint and Format
+
+on:
+  push:
+    branches: [main, dev]
+  # Run on every PR regardless of base branch, so the lint/format/test gate
+  # covers feature branches too.
+  pull_request:
+
+# Explicit least-privilege token scope. `pull_request` (not
+# `pull_request_target`) already denies secrets and forces a read-only
+# GITHUB_TOKEN for fork PRs regardless of this setting, but declaring it
+# here removes any dependency on the repo's default token-permission
+# setting for same-repo/branch runs, where a permissive default would
+# otherwise hand this workflow (which runs `npm ci` + PR-controlled
+# `npm run` scripts) a write-scoped token it has no reason to hold.
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Install Python linters
+        run: pip install ruff yamllint
+
+      - name: Run TypeScript/JavaScript linting
+        run: npm run lint
+
+      - name: Type check
+        run: npm run type-check
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Run YAML linting
+        run: npm run lint:yaml
+
+      - name: Run Python linting
+        run: npm run lint:python
+
+      - name: Check formatting
+        run: npm run format -- --check

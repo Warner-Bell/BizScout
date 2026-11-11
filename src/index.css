@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * BizScout Styles
+ */
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  body {
+    @apply antialiased;
+  }
+}
+
+@layer components {
+  /* Enhanced Button Styles - Stunning & Modern */
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary-600 to-primary-700 text-white hover:from-primary-700 hover:to-primary-800 
+           focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 shadow-soft hover:shadow-medium 
+           transform hover:scale-[1.02] transition-all duration-200;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-secondary-700 border border-secondary-300 hover:bg-secondary-50 hover:border-secondary-400
+           focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 shadow-soft hover:shadow-medium
+           transform hover:scale-[1.02] transition-all duration-200;
+  }
+
+  .btn-ghost {
+    @apply text-secondary-600 hover:text-secondary-900 hover:bg-secondary-100 
+           focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 rounded-lg
+           transform hover:scale-[1.02] transition-all duration-200;
+  }
+
+  .btn-accent {
+    @apply bg-gradient-to-r from-accent-500 to-accent-600 text-white hover:from-accent-600 hover:to-accent-700
+           focus:ring-2 focus:ring-accent-500 focus:ring-offset-2 shadow-glow-accent hover:shadow-strong
+           transform hover:scale-[1.02] transition-all duration-200;
+  }
+
+  /* Enhanced Card Styles - Visually Stunning */
+  .card {
+    @apply bg-white rounded-xl border border-secondary-200 shadow-soft hover:shadow-medium 
+           transition-all duration-300 backdrop-blur-sm;
+  }
+
+  .card-elevated {
+    @apply bg-white rounded-xl shadow-medium hover:shadow-strong 
+           transition-all duration-300 transform hover:scale-[1.01];
+  }
+
+  .card-glass {
+    @apply bg-white/80 backdrop-blur-md rounded-xl border border-white/20 shadow-soft;
+  }
+
+  /* Enhanced Input Styles - Modern & Accessible */
+  .input-field {
+    @apply w-full px-4 py-3 border border-secondary-300 rounded-xl 
+           focus:ring-2 focus:ring-primary-500 focus:border-primary-500 
+           transition-all duration-200 bg-white shadow-soft
+           placeholder:text-secondary-400;
+  }
+
+  .input-field:focus {
+    @apply shadow-glow;
+  }
+
+  /* Status Indicators - Intentional Design */
+  .status-success {
+    @apply bg-gradient-to-r from-success-50 to-success-100 text-success-800 border border-success-200 rounded-lg px-3 py-1;
+  }
+
+  .status-warning {
+    @apply bg-gradient-to-r from-warning-50 to-warning-100 text-warning-800 border border-warning-200 rounded-lg px-3 py-1;
+  }
+
+  .status-error {
+    @apply bg-gradient-to-r from-error-50 to-error-100 text-error-800 border border-error-200 rounded-lg px-3 py-1;
+  }
+
+  .status-processing {
+    @apply bg-gradient-to-r from-primary-50 to-primary-100 text-primary-800 border border-primary-200 rounded-lg px-3 py-1;
+  }
+
+  /* Loading States - Engaging Animations */
+  .loading-shimmer {
+    @apply relative overflow-hidden bg-secondary-200 rounded;
+  }
+
+  .loading-shimmer::after {
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/60 to-transparent animate-shimmer;
+    content: '';
+  }
+
+  /* Interactive Elements - Micro-interactions */
+  .interactive-hover {
+    @apply transform hover:scale-[1.02] transition-all duration-200 cursor-pointer;
+  }
+
+  .interactive-press {
+    @apply transform active:scale-[0.98] transition-all duration-100;
+  }
+
+  /* Glass Morphism Effects */
+  .glass-panel {
+    @apply bg-white/10 backdrop-blur-md border border-white/20 rounded-xl shadow-soft;
+  }
+
+  /* Gradient Backgrounds - Stunning Visuals */
+  .gradient-primary {
+    @apply bg-gradient-to-br from-primary-500 via-primary-600 to-primary-700;
+  }
+
+  .gradient-secondary {
+    @apply bg-gradient-to-br from-secondary-50 via-secondary-100 to-secondary-200;
+  }
+
+  .gradient-accent {
+    @apply bg-gradient-to-br from-accent-500 via-accent-600 to-accent-700;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400;
+}
+
+/* Loading animation */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
